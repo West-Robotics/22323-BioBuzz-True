@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.IronNestBEE;
 import static com.pedropathing.ivy.Scheduler.schedule;
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
@@ -12,6 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(name = "BetoWork", group = "TeleOp")
+@Config
 public class BeeWorkInstructions extends OpMode {
     private DriveTrain bee;
     private Launcher Ln;
@@ -20,6 +22,7 @@ public class BeeWorkInstructions extends OpMode {
     private Tollbooth TbL;
     private FlowerThingy FT;
     private Hood doomAndDespair;
+    public static double goalRpm;
     @Override
     public void init() {
         Scheduler.reset();
@@ -43,7 +46,7 @@ public class BeeWorkInstructions extends OpMode {
         schedule(
                 Groups.loop(
                         bee.Drive(gamepad1)
-                                .with(Ln.Launch(gamepad1, gamepad2, 4300))
+                                .with(Ln.Launch(gamepad1, gamepad2, goalRpm))
                                 .with(TbR.Hold(gamepad1,gamepad2,false))
                                 .with(TbL.Hold(gamepad1,gamepad2,true))
                                 .with(In.IntakeIt(gamepad1, gamepad2))
