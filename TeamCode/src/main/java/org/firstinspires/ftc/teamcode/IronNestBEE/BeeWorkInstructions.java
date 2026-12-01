@@ -5,10 +5,8 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
-import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.ivy.groups.Groups;
-import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -46,7 +44,7 @@ public class BeeWorkInstructions extends OpMode {
         schedule(
                 Groups.loop(
                         bee.Drive(gamepad1)
-                                .with(Ln.Launch(gamepad1, gamepad2, goalRpm))
+                                .with(Ln.Launch(gamepad1, gamepad2, 4300))
                                 .with(TbR.Hold(gamepad1,gamepad2,false))
                                 .with(TbL.Hold(gamepad1,gamepad2,true))
                                 .with(In.IntakeIt(gamepad1, gamepad2))
