@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.IronNestBEE;
 
+import androidx.annotation.NonNull;
+
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -9,7 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Intake {
 private final DcMotorEx Intake;
     private Timer timer;
-public Intake(HardwareMap hardwareMap){
+public Intake(@NonNull HardwareMap hardwareMap){
     Intake = hardwareMap.get(DcMotorEx.class, "intake");
 }
 
