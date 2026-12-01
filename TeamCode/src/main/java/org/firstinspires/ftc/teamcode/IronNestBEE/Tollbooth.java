@@ -52,14 +52,14 @@ public class Tollbooth {
                         // receiving position
                         launchAdjustState = 2;
                     }
-                    if(gamepad.right_trigger>0.2 || gamepad.x){
+                    if(gamepad.right_trigger>0.2 || gamepad.right_bumper){
 
                         if(!timerUsed){
                             timer.reset();
                             timerUsed = true;
                         }
                         // Wait a certain amount of time depending on what we're firing, unless we're already spun up
-                        if((launchAdjustState == 1 && timer.seconds() >= 1.5) || (launchAdjustState == 0 && timer.seconds() >= 0.8) || launchAdjustState == 2 || secondaryGamepad.right_trigger>0.2 || gamepad.a) {
+                        if((launchAdjustState == 1 && timer.seconds() >= 1.5) || (launchAdjustState == 0 && timer.seconds() >= 0.8) || launchAdjustState == 2 || secondaryGamepad.right_trigger>0.2 || gamepad.left_bumper) {
                             this.open(inverse);
                         }
 

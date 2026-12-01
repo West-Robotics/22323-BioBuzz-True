@@ -34,7 +34,7 @@ public void setSpeed(double speed){
 public Command IntakeIt(Gamepad gamepad, Gamepad secondaryGamepad){
     return Command.build()
             .setExecute(()->{
-                if(gamepad.x || gamepad.left_trigger>.2 || secondaryGamepad.left_trigger>.2){
+                if(gamepad.right_bumper || gamepad.left_trigger>.2 || secondaryGamepad.left_trigger>.2){
                     this.spin();
                 }else{
                     if(gamepad.dpad_left || secondaryGamepad.left_bumper){

@@ -165,7 +165,7 @@ public class Launcher {
     public Command Launch(Gamepad gamepad, Gamepad secondaryGamepad, double pollenRPM, double nectarRPM) {
         return Command.build()
                 .setExecute(() -> {
-                    if (gamepad.a || gamepad.x || gamepad.right_trigger>0.2 || secondaryGamepad.right_trigger>0.2) {
+                    if (gamepad.right_bumper || gamepad.left_bumper || gamepad.right_trigger>0.2 || secondaryGamepad.right_trigger>0.2) {
                         if(launchAdjustState == 0){
                             this.spinWithPID(pollenRPM);
                         } else if(launchAdjustState == 1){
@@ -210,7 +210,7 @@ public class Launcher {
     public Command SimpleLaunch(Gamepad gamepad, Gamepad secondaryGamepad, double power){
         return Command.build()
                 .setExecute(() -> {
-                            if (gamepad.a || gamepad.x || gamepad.right_trigger>0.2 || secondaryGamepad.right_trigger>0.2) {
+                            if (gamepad.right_bumper || gamepad.left_bumper || gamepad.right_trigger>0.2 || secondaryGamepad.right_trigger>0.2) {
                                 this.spin(1);
                             } else {
                                 this.stop();
